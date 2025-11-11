@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Martins - Tracking e Automação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a5f;
+            --accent-color: #00bcd4;
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --gradient-bg: linear-gradient(135deg, #0a0a0a 0%, #1e3a5f 100%);
+            --gradient-accent: linear-gradient(90deg, #1e3a5f, #00bcd4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-bg);
+            padding: 100px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(0,188,212,0.05)" stroke-width="1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+        }
+
+        /* CTA Buttons */
+        .cta {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta:hover::before {
+            left: 0;
+        }
+
+        .cta-primary {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.3);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .cta-secondary:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .cta-large {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* Feature List */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: var(--dark-secondary);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 188, 212, 0.2);
+        }
+
+        .feature-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Deliverables */
+        .deliverables-list {
+            list-style: none;
+            margin: 40px 0;
+            text-align: left;
+        }
+
+        .deliverables-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .deliverables-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-secondary);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-socials {
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .zoom-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="logo">Kevin Martins</div>
+            <div class="social-links">
+                <a href="https://wa.me/557181892607" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/ads.tracker" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://t.me/kvnmartins" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero fade-in-up">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>ROUBANDO VERBA DO SEU PRÓPRIO FUNIL?</h1>
+                    <h2>Você segue marcação de BM e "qualquercoisaify" e acha que está ganhando. Seu caixa mostra outra história.</h2>
+                    <p>Eu sou Kevin Martins — rastreamento server-side, deduplicação e automações que transformam métricas ilusórias em decisões que pagam.<br><br>Menos chute. Mais verdade. Contrate a implementação e pare de financiar relatórios errados.</p>
+                    <a href="https://wa.me/557181892607" class="cta cta-primary cta-large">
+                        <i class="fab fa-whatsapp"></i> FALE COMIGO
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Statement Section -->
+        <section class="slide-in-left">
+            <div class="container">
+                <div class="section-content">
+                    <h2>POR QUE ISSO É URGENTE</h2>
+                    <p>Campanhas que "convertiam" ontem podem estar drenando verba hoje. Pixel bugado, janelas de atribuição enganadoras, leads que somem entre plataformas: são vazamentos que nunca aparecem no dashboard — mas aparecem na sua conta bancária.</p>
+                    <p><strong>Você não precisa de mais criatividade. Precisa de precisão nos dados.</strong></p>
+                    <a href="https://wa.me/557181892607" class="cta cta-secondary">
+                        <i class="fab fa-whatsapp"></i> DIAGNOSTICAR MEU FUNIL
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature List 1: Tracking Avançado -->
+        <section class="slide-in-right">
+            <div class="container">
+                <div class="section-content">
+                    <h2>TRACKING AVANÇADO — O QUE EU FAÇO (e por que importa)</h2>
+                    <p>Implemento tracking server-side + modelagem de perda para recuperar conversões que o Meta não reporta.</p>
+                    <div class="features">
+                        <div class="feature-card">
+                            <h4>Correção de Dados</h4>
+                            <p>Corrijo pixel bugado e eventos duplicados.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>Sincronização Real</h4>
+                            <p>Sincronizo conversões offline e ticket médio real.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>Dados Resilientes</h4>
+                            <p>Configuro ingestão de dados resiliente contra bloqueios e cookies.</p>
+                        </div>
+                    </div>
+                    <p>Resultado prático: decisões de otimização baseadas em valor real, não em "cliques que parecem baratos".</p>
+                    <a href="https://wa.me/557181892607" class="cta cta-primary">
+                        <i class="fab fa-whatsapp"></i> QUERO TRACKING AGORA
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature List 2: Automações -->
+        <section class="slide-in-left">
+            <div class="container">
+                <div class="section-content">
+                    <h2>AUTOMAÇÕES QUE FECHAM O CICLO</h2>
+                    <p>Além do tracking, automatizo o fluxo que transforma lead quente em receita: qualify automático, acionamento de sequências, prova social dinâmica e reconciliação de vendas com CRM.</p>
+                    <div class="features">
+                        <div class="feature-card">
+                            <h4>Reação Imediata</h4>
+                            <p>Leads perdidos? Reações imediatas por WhatsApp/Push/Email.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>Mapeamento de LTV</h4>
+                            <p>Valor de vida do cliente (LTV) mapeado no início do funil.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>Relatórios Acionáveis</h4>
+                            <p>Você vê onde aumentar, onde parar.</p>
+                        </div>
+                    </div>
+                    <p>Não é mágica. É engenharia de conversão aplicada ao dado correto.</p>
+                    <a href="https://wa.me/557181892607" class="cta cta-secondary">
+                        <i class="fab fa-whatsapp"></i> AUTOMATIZAR MINHA VENDA
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deliverables Section -->
+        <section class="fade-in-up">
+            <div class="container">
+                <div class="section-content">
+                    <h2>O QUE VOCÊ RECEBE</h2>
+                    <p>Se você quer continuar otimizando com dados falsos, feche a página e volte a confiar no feed.</p>
+                    <p>Se quer resultado real: clique e marque uma call de fechamento. Eu envio proposta e prazo — pronto para começar a implementar.</p>
+                    <ul class="deliverables-list">
+                        <li>Auditoria inicial com mapa de vazamentos.</li>
+                        <li>Implementação server-side + eventos padrão e custom.</li>
+                        <li>Deduplicação e modelagem</li>
+                        <li>Automação de follow-up e validação de vendas com CRM.</li>
+                        <li>Treinamento rápido para seu time de mídia operar com confiança.</li>
+                    </ul>
+                    <a href="https://wa.me/557181892607" class="cta cta-primary">
+                        <i class="fab fa-whatsapp"></i> MARCAR UMA CALL
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="zoom-in">
+            <div class="container">
+                <div class="section-content">
+                    <h2>Chega de adivinhar. Pare de pagar pelo que não existe.</h2>
+                    <p>Você pode continuar otimizando números falsos — ou pode contratar quem corrige os números e garante que cada real investido tenha chance real de retorno. Escolha uma das duas; eu já sei qual gera lucro.</p>
+                    <a href="https://wa.me/557181892607" class="cta cta-primary cta-large">
+                        <i class="fab fa-whatsapp"></i> CONTRATAR AGORA
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Kevin Martins © 2024 - Todos os direitos reservados. Especialista em Tracking e Automação.</p>
+                <div class="footer-socials social-links">
+                    <a href="https://wa.me/557181892607" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/ads.tracker" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://t.me/kvnmartins" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="https://youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .zoom-in');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Check on load
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
